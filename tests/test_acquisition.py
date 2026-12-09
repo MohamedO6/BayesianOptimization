@@ -402,9 +402,9 @@ def test_gphedge_integration(gp, target_space, random_state):
         target_space.register(p, sum(p))
 
 
-@pytest.mark.parametrize("kappa", [-1.0, -sys.float_info.epsilon, -np.inf])
+@pytest.mark.parametrize("kappa", [-1.0, -sys.float_info.epsilon, -np.inf, np.inf, np.nan])
 def test_upper_confidence_bound_invalid_kappa_error(kappa: float):
-    with pytest.raises(ValueError, match=re.escape("kappa must be greater than or equal to 0.")):
+    with pytest.raises(ValueError, match=re.escape("kappa must be finite and greater than or equal to 0.")):
         acquisition.UpperConfidenceBound(kappa=kappa)
 
 
@@ -424,9 +424,9 @@ def test_upper_confidence_bound_invalid_exploration_decay_delay_error(exploratio
         acquisition.UpperConfidenceBound(kappa=1.0, exploration_decay_delay=exploration_decay_delay)
 
 
-@pytest.mark.parametrize("xi", [-0.1, -1.0, -np.inf])
+@pytest.mark.parametrize("xi", [-0.1, -1.0, -np.inf, np.inf, np.nan])
 def test_probability_of_improvement_invalid_xi_error(xi: float):
-    with pytest.raises(ValueError, match=re.escape("xi must be greater than or equal to 0.")):
+    with pytest.raises(ValueError, match=re.escape("xi must be finite and greater than or equal to 0.")):
         acquisition.ProbabilityOfImprovement(xi=xi)
 
 
@@ -446,9 +446,9 @@ def test_probability_of_improvement_invalid_exploration_decay_delay_error(explor
         acquisition.ProbabilityOfImprovement(xi=0.01, exploration_decay_delay=exploration_decay_delay)
 
 
-@pytest.mark.parametrize("xi", [-0.1, -1.0, -np.inf])
+@pytest.mark.parametrize("xi", [-0.1, -1.0, -np.inf, np.inf, np.nan])
 def test_expected_improvement_invalid_xi_error(xi: float):
-    with pytest.raises(ValueError, match=re.escape("xi must be greater than or equal to 0.")):
+    with pytest.raises(ValueError, match=re.escape("xi must be finite and greater than or equal to 0.")):
         acquisition.ExpectedImprovement(xi=xi)
 
 
